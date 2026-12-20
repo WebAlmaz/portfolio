@@ -1,0 +1,12 @@
+Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.
+https://vercel.com/geist/brands
+
+Git Logo by Jason Long, used unchanged under CC BY 3.0.
+https://git-scm.com/community/logos
+https://creativecommons.org/licenses/by/3.0/
+
+Netlify brand mark: https://spark-ui-docs.netlify.com/foundations/logos/
+phpMyAdmin favicon: https://github.com/phpmyadmin/phpmyadmin/blob/RELEASE_5_2_3/favicon.ico
+
+Google Search Console favicon: https://www.gstatic.com/search-console/scfe/favicon.png
+Yandex Webmaster favicon: https://avatars.mds.yandex.net/get-lpc/1635340/a14b5f2e-862b-4cbc-9d3d-578c6209d1e0/orig

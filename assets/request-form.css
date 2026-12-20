@@ -1,0 +1,86 @@
+#contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(23px,6vw,68px)}
+#contact .contact-links{display:grid;gap:7px;margin-top:27px;min-width:0;container-type:inline-size}
+@container (max-width:26rem){
+  .contact-link-row{column-gap:8px}
+  .contact-link-row .button{padding-inline:8px}
+}
+@container (max-width:22rem){
+  .contact-link-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-link-row .primary{grid-column:1/-1}
+}
+#contact .contact-intro>p:not(.section-kicker){color:var(--muted);margin-top:13px;max-width:40ch}
+.request-card{--request-error:#ffb3ba;min-width:0;border:1px solid #353c57;border-radius:24px;padding:clamp(18px,4vw,36px);background:linear-gradient(150deg,#191e35,#101422 60%);box-shadow:0 20px 70px #02040b70}
+.request-card [hidden]{display:none!important}
+.request-card h3{font-size:1.45rem;line-height:1.2;letter-spacing:-.03em}
+#contact .request-head p{margin-top:8px;color:var(--muted)}
+.request-fields{display:grid;gap:15px;margin-top:24px;min-width:0}
+.request-card label{display:block;font-weight:690;margin-bottom:7px}
+.request-input-row{position:relative}
+.request-input-row input{padding-inline-end:6.1rem}
+.request-kind{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:.8rem;font-weight:750;pointer-events:none}
+.request-card input,.request-card textarea{display:block;width:100%;min-width:0;min-height:51px;border-radius:11px;padding:11px 13px;border:1px solid #464e6e;background:#0e1220;color:var(--ink);font:inherit;transition:border-color .18s,box-shadow .18s}
+.request-card .request-input-row input{padding-inline-end:6.1rem}
+.request-card textarea{min-height:86px;resize:vertical}
+.request-card :is(input,textarea)::placeholder{color:#919bb6;opacity:1}
+.request-card :is(input,textarea):hover{border-color:#a7a9d0}
+.request-card :is(input:focus,textarea:focus,button:focus-visible,h3:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.request-card input[aria-invalid=true]{border-color:var(--request-error)}
+.request-required{color:var(--lime)}
+#contact .request-card :is(.request-help,.request-feedback,.request-notice){font-size:.875rem;line-height:1.4;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+#contact .request-card .request-feedback{color:var(--request-error)}
+.request-feedback:empty{display:none}
+.request-actions{margin-top:23px;display:grid;gap:9px}
+.request-card .button{font:inherit;font-weight:790;min-height:49px;width:100%;justify-content:center;gap:10px;cursor:pointer}
+.request-card .button:disabled{opacity:.78;cursor:wait;transform:none}
+.request-notice{text-align:center;margin-inline:auto}
+.request-card .spinner{width:17px;height:17px;border:2px solid #15211455;border-top-color:#152114;border-radius:50%;animation:request-spin .7s linear infinite}
+@keyframes request-spin{to{transform:rotate(1turn)}}
+.request-done{min-height:370px;display:grid;align-content:center;gap:15px;animation:request-appear .24s ease-out}
+.request-done p{color:var(--muted)}
+.request-check{display:grid;place-items:center;width:52px;height:52px;border:1px solid #cbfca17a;border-radius:15px;color:var(--lime);background:#cbfca116}
+.request-done button{margin-top:10px}
+@keyframes request-appear{from{opacity:0;transform:translateY(6px)}}
+#contact .request-nojs{color:var(--request-error)}
+.request-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){#contact{grid-template-columns:minmax(0,1fr)}.request-fields{margin-top:20px}.request-done{min-height:305px}}
+@media(prefers-reduced-motion:reduce){.request-card *{animation:none!important;transition:none!important}.request-card button{transform:none!important}}
+
+#contact .request-directions{min-inline-size:0;margin:0;padding:0;border:0}
+#contact .request-directions legend{padding:0;margin:0 0 8px;font-size:.94rem;font-weight:740;color:var(--text,#f2f0ff)}
+#contact .request-directions legend span{margin-inline-start:.3em;font-size:.78rem;font-weight:500;color:var(--muted)}
+#contact .request-direction-options{display:flex;flex-wrap:wrap;gap:7px}
+#contact .request-direction-options button{min-block-size:44px;max-inline-size:100%;padding:.4rem .8rem;border:1px solid #515b79;border-radius:999px;background:#101422;color:#eeeefb;font:inherit;font-size:.84rem;line-height:1.3;white-space:normal;cursor:pointer}
+#contact .request-direction-options button:is(:hover,[aria-pressed=true]){border-color:var(--lime)}
+#contact .request-direction-options button[aria-pressed=true]{background:#242d24;color:#e5ffd4;box-shadow:inset 0 0 0 1px var(--lime)}
+#contact .request-directions:disabled button{opacity:.7;cursor:wait}
+
+#contact .request-input-row input:placeholder-shown{padding-inline-end:13px}
+.request-inline-example{display:none}
+@media (max-width:520px){
+ #contact .request-input-row #contact-field::placeholder{color:transparent}
+ .request-input-row input:placeholder-shown + .request-inline-example{position:absolute;inset:1px 13px;display:flex;align-items:center;pointer-events:none;color:#919bb6;font-size:.75rem;line-height:1.25}
+}
+
+/* Frosted panel, with opaque inputs for comfortable reading. */
+#contact .request-card{
+ border-color:#d7d4ff65;
+ box-shadow:inset 0 1px 0 #eff0ff5c,inset 0 0 24px #bdb8ff18,0 19px 60px #02040b80,0 0 34px #a59bff24;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #contact .request-card{
+  background:radial-gradient(ellipse at 4% 0%,#aca4ff30,transparent 58%),linear-gradient(145deg,#4c437149,#211f3b59 52%,#13182782);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+  backdrop-filter:blur(10px) saturate(140%);
+ }
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active){
+ #contact .request-card{
+  background:linear-gradient(150deg,#191e35,#101422 60%);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+ }
+}
+
+
+#contact .request-card .request-spam-note{display:flex;align-items:center;justify-content:center;justify-self:center;max-inline-size:100%;gap:6px;font-size:.78rem;color:var(--muted);margin:0;text-align:center}
+#contact .request-card .request-spam-note svg{color:var(--accent);flex:none}
