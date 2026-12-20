@@ -47,7 +47,7 @@ window.AlmazCatalog = {
     "en": "InclusiveJob is a coursework web app (PWA) for job seekers with disabilities in Kyrgyzstan. Visitors can filter jobs, check whether an office visit is required, and draft an application. Listings are fictional and applications are not sent.",
     "ky": "InclusiveJob — Кыргызстанда майыптыгы бар адамдарга жумуш издөөгө арналган окуу веб-тиркемеси (PWA). Бош орундарды чыпкалап, кеңсеге баруу керекпи же жокпу билип, жумушка кайрылуунун долбоорун даярдай аласыз. Бош орундар ойдон чыгарылган, кайрылуулар жөнөтүлбөйт.",
     "img": "inclusivejob-live-preview.webp",
-    "url": "inclusivejob/index.html",
+    "url": "https://webalmaz.github.io/inclusivejob/",
     "git": "https://github.com/WebAlmaz/inclusivejob"
   }
 }
