@@ -35,17 +35,21 @@
 .request-notice{text-align:center;margin-inline:auto}
 .request-card .spinner{width:17px;height:17px;border:2px solid #15211455;border-top-color:#152114;border-radius:50%;animation:request-spin .7s linear infinite}
 @keyframes request-spin{to{transform:rotate(1turn)}}
-.request-done{min-height:370px;display:grid;align-content:center;gap:15px;animation:request-appear .24s ease-out}
+.request-done{display:grid;align-content:start;gap:12px;animation:request-appear .24s ease-out}
 .request-done p{color:var(--muted)}
 .request-check{display:grid;place-items:center;width:52px;height:52px;border:1px solid #cbfca17a;border-radius:15px;color:var(--lime);background:#cbfca116}
 .request-done .request-reset{justify-self:start;min-height:44px;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .request-done .request-reset:hover{text-decoration-thickness:2px}
 .request-done .request-reset:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #request-success-contact{overflow-wrap:anywhere}
+#request-direct[hidden]{display:none}
+.request-done .request-projects-link{justify-self:start}
+.request-success-links{display:flex;flex-wrap:wrap;column-gap:20px}
+.request-success-links .request-reset{display:inline-flex;align-items:center;max-width:100%;text-align:start}
 @keyframes request-appear{from{opacity:0;transform:translateY(6px)}}
 #contact .request-nojs{color:var(--request-error)}
 .request-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:720px){#contact{grid-template-columns:minmax(0,1fr)}.request-fields{margin-top:20px}.request-done{min-height:305px}}
+@media(max-width:720px){#contact{grid-template-columns:minmax(0,1fr)}.request-fields{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.request-card *{animation:none!important;transition:none!important}.request-card button{transform:none!important}}
 
 #contact .request-directions{min-inline-size:0;margin:0;padding:0;border:0}
