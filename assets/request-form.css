@@ -38,7 +38,10 @@
 .request-done{min-height:370px;display:grid;align-content:center;gap:15px;animation:request-appear .24s ease-out}
 .request-done p{color:var(--muted)}
 .request-check{display:grid;place-items:center;width:52px;height:52px;border:1px solid #cbfca17a;border-radius:15px;color:var(--lime);background:#cbfca116}
-.request-done button{margin-top:10px}
+.request-done .request-reset{justify-self:start;min-height:44px;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.request-done .request-reset:hover{text-decoration-thickness:2px}
+.request-done .request-reset:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#request-success-contact{overflow-wrap:anywhere}
 @keyframes request-appear{from{opacity:0;transform:translateY(6px)}}
 #contact .request-nojs{color:var(--request-error)}
 .request-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
