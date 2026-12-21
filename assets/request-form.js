@@ -3,6 +3,7 @@
 const get=(id)=>document.getElementById(id);
 const form=get('request'), fields=[get('name'),get('contact-field')], kind=get('kind');
 const submit=get('submit'), label=get('submit-text'), spinner=submit.querySelector('.spinner'), done=get('done'), statusLine=get('status');
+const successContact=get('request-success-contact');
 const V=globalThis.RequestValidation, project=get('project'), deliveryError=get('request-error');
 const en=document.documentElement.lang==='en', inKy=document.documentElement.lang==='ky', trap=form.elements.namedItem('company_website');
 const kyText = {
@@ -83,10 +84,12 @@ form.addEventListener('submit',async(event)=>{
     deliveryError.textContent=ui('Sending is unavailable in the local file preview. Use the Telegram link below.','Из локального файла заявка не отправляется. Для связи есть ссылка на Telegram ниже.');
     return;
   }
+  const contact=fields[1].value.trim();
+  const contactKind=V.inspectContact(contact).kind;
   setBusy(true);
   const abort=new AbortController(), timeout=setTimeout(()=>abort.abort(),13000);
   try{
-    const response=await fetch(form.action,{method:'POST',credentials:'same-origin',signal:abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({name:fields[0].value.trim(),contact:fields[1].value.trim(),project:project.value.trim(),company_website:trap.value,...(direction?{direction}:{})})});
+    const response=await fetch(form.action,{method:'POST',credentials:'same-origin',signal:abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({name:fields[0].value.trim(),contact,project:project.value.trim(),company_website:trap.value,...(direction?{direction}:{})})});
     const data=await response.json();
     if(!response.ok||data.ok!==true||data.code!=='sent'){
       if(response.status===429)throw new Error('rate');
@@ -99,6 +102,7 @@ form.addEventListener('submit',async(event)=>{
     submitted=false;
     touched.clear();
     fields.forEach(paint);
+    successContact.textContent=`${successContact.dataset[contactKind]} ${contact}`;
     done.hidden=false;
     done.querySelector('h3').focus();
   }catch(error){
@@ -107,6 +111,7 @@ form.addEventListener('submit',async(event)=>{
 });
 get('reset').addEventListener('click',()=>{
   done.hidden=true;
+  successContact.textContent='';
   form.hidden=false;
   fields[0].focus();
 });
