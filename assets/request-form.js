@@ -3,7 +3,7 @@
 const get=(id)=>document.getElementById(id);
 const form=get('request'), fields=[get('name'),get('contact-field')], kind=get('kind');
 const submit=get('submit'), label=get('submit-text'), spinner=submit.querySelector('.spinner'), done=get('done'), statusLine=get('status');
-const successContact=get('request-success-contact');
+const successContact=get('request-success-contact'), requestDirect=get('request-direct');
 const V=globalThis.RequestValidation, project=get('project'), deliveryError=get('request-error');
 const en=document.documentElement.lang==='en', inKy=document.documentElement.lang==='ky', trap=form.elements.namedItem('company_website');
 const kyText = {
@@ -103,6 +103,7 @@ form.addEventListener('submit',async(event)=>{
     touched.clear();
     fields.forEach(paint);
     successContact.textContent=`${successContact.dataset[contactKind]} ${contact}`;
+    if(requestDirect)requestDirect.hidden=true;
     done.hidden=false;
     done.querySelector('h3').focus();
   }catch(error){
@@ -111,6 +112,7 @@ form.addEventListener('submit',async(event)=>{
 });
 get('reset').addEventListener('click',()=>{
   done.hidden=true;
+  if(requestDirect)requestDirect.hidden=false;
   successContact.textContent='';
   form.hidden=false;
   fields[0].focus();
