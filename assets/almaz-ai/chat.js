@@ -288,6 +288,16 @@ function bubble(m,focusDraft=false){
   if(m.key==='brief')btn(row,t.share,e=>{e.target.remove();m.draft=m.content;save();draft(p,m,true)})
  }
 }
+// Everyday phrases, checked only when no other topic matches.
+function smallTalk(s){
+ const has=words=>new RegExp('(?<![\\p{L}\\p{N}])(?:'+words+')(?![\\p{L}\\p{N}])','u').test(s)
+ return has('учил[\\p{L}]*|учёб[\\p{L}]*|учеб[\\p{L}]*|обучал[\\p{L}]*|образовани[\\p{L}]*|курс[\\p{L}]*|study|studied|learn(?:ed)?|course|education|окуган[\\p{L}]*|окуду[\\p{L}]*|үйрөн[\\p{L}]*')?'study':
+ has('wordpress|вордпресс|joomla|джумла|figma|фигм[\\p{L}]*|html|css|javascript|photoshop|фотошоп[\\p{L}]*|canva|github|git|mysql|vercel|netlify|codex|claude|умеет[\\p{L}]*|умеешь')?'skills':
+ has('работы|работ|портфолио|кейс[\\p{L}]*|portfolio|works?|иштер[\\p{L}]*')?'projects':
+ has('кто (?:ты|вы|это|он)|(?:как )?(?:тебя|вас|его) зовут|о себе|о н[её]м|about (?:you|him|yourself)|who are you|your name|(?:сен|сиз) ким[\\p{L}]*|атың[\\p{L}]*')?'about':
+ has('спасибо|благодарю|thanks|thank you|рахмат|ыракмат')?'thanks':
+ has('привет[\\p{L}]*|здравствуй[\\p{L}]*|добр(?:ый|ое|ого) (?:день|дня|утро|утра|вечер|вечера)|салам[\\p{L}]*|саламатсыз[\\p{L}]*|hi|hello|hey')?'greet':''
+}
 function classify(q){
  const s=q.toLowerCase()
  const id=Object.keys(projects).find(k=>s.includes(k))||(/малин/.test(s)?'malina':/кальк/.test(s)?'calculator':/cheksyz/.test(s)?'cheksiz':null)
@@ -306,11 +316,11 @@ function classify(q){
  /навык|технолог|skill|көндүм/.test(s)?'skills':
  /нужен|заказ|бриф|need|керек/.test(s)?'brief':
  /проект|долбоор|projects/.test(s)?'projects':
- /кто такой|об алмаз|алмаз жөнүндө|who is/.test(s)?'about':'')
+ /кто такой|об алмаз|алмаз жөнүндө|who is/.test(s)?'about':smallTalk(s))
  return {id:wantsProject?null:id,key}
 }
 function directory(id,key){
- return id?projects[id][lang]:({about:t.bio,skills:t.skillSummary,projects:t.projectIntro,gallery:t.galleryReply,services:t.offer,contact:t.contactReply,brief:t.template,request:t.requestReply,pricing:t.pricingReply,timeline:t.timelineReply,ai:t.aiReply,noBrief:t.noBriefReply,redesign:t.redesignReply})[key]||t.unknown
+ return id?projects[id][lang]:({greet:t.hi+' '+t.intro,thanks:t.thanksReply,study:t.studyReply,about:t.bio,skills:t.skillSummary,projects:t.projectIntro,gallery:t.galleryReply,services:t.offer,contact:t.contactReply,brief:t.template,request:t.requestReply,pricing:t.pricingReply,timeline:t.timelineReply,ai:t.aiReply,noBrief:t.noBriefReply,redesign:t.redesignReply})[key]||t.unknown
 }
 async function ask(text,key,id,keepDraft=false){
  const q=text.trim()

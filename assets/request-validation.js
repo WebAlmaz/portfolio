@@ -19,7 +19,7 @@
     if(phone){
       const digits=v.replace(/\D/g,'');
       const ok=/^\+?[\d ().\-]+$/.test(v)&&digits.length>=7&&digits.length<=15&&!(v.startsWith('+')&&digits.startsWith('0'))&&/[1-9]/.test(digits);
-      return {kind:'phone',error:ok?'':'Введите от 7 до 15 цифр, например +996 555 123 456.'};
+      return {kind:'phone',error:ok?'':'Введите от 7 до 15 цифр, например 0555 123 456.'};
     }
     return {kind:'',error:'Введите телефон или имя Telegram, например @almaz_dev.'};
   }

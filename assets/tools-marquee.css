@@ -27,3 +27,5 @@
 @media (prefers-reduced-motion:no-preference) and (hover:hover){
  .tools-marquee__window:hover .tools-marquee__track{animation-play-state:paused}
 }
+/* The WordPress mark is dark grey: lighten it on the dark pill. */
+.tools-marquee__list img[src$="wordpress.png"]{filter:brightness(0) invert(.88)}

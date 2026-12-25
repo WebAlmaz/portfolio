@@ -106,7 +106,7 @@ curl_setopt_array($curl, [
 ]);
 $result = curl_exec($curl);
 $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-curl_close($curl);
+unset($curl);
 $telegramResult = is_string($result) ? json_decode($result, true) : null;
 if ($status !== 200 || ($telegramResult['ok'] ?? false) !== true) reply(502, 'delivery');
 reply(200, 'sent');

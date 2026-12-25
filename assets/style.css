@@ -569,3 +569,82 @@ html[lang="ky"] .top .signature > span:last-child { max-inline-size: 96px; }
     gap: 4px 8px;
   }
 }
+
+/* Skill cards: a light band crosses the cards one after another, then pauses. No glow. */
+@media (prefers-reduced-motion:no-preference){
+  .skill{position:relative;overflow:hidden}
+  .skill::after{
+    content:"";position:absolute;inset:0 auto 0 0;width:55%;pointer-events:none;
+    background:linear-gradient(90deg,rgba(214,212,255,0),rgba(214,212,255,.009) 18%,rgba(214,212,255,.03) 34%,rgba(214,212,255,.05) 50%,rgba(214,212,255,.03) 66%,rgba(214,212,255,.009) 82%,rgba(214,212,255,0));
+    transform:translateX(-150%) skewX(-18deg);
+    animation:skill-sheen 5.5s ease-in-out infinite;
+    animation-delay:var(--sheen-delay,0s);
+  }
+  .skill:nth-child(2){--sheen-delay:.3s}
+  .skill:nth-child(3){--sheen-delay:.6s}
+  .skill:nth-child(4){--sheen-delay:.9s}
+  .skill:nth-child(5){--sheen-delay:1.4s}
+  .skill--creator::after{width:26%;animation-name:skill-sheen-wide}
+}
+@keyframes skill-sheen{0%{transform:translateX(-150%) skewX(-18deg)}52%,100%{transform:translateX(235%) skewX(-18deg)}}
+@keyframes skill-sheen-wide{0%{transform:translateX(-125%) skewX(-18deg)}62%,100%{transform:translateX(410%) skewX(-18deg)}}
+@media(max-width:690px){.skill.skill--creator::after{width:55%;animation-name:skill-sheen}}
+
+/* The same light band on the project cards. */
+@media (prefers-reduced-motion:no-preference){
+  .case{position:relative;overflow:hidden}
+  .case::after{
+    content:"";position:absolute;inset:0 auto 0 0;width:26%;pointer-events:none;
+    background:linear-gradient(90deg,rgba(214,212,255,0),rgba(214,212,255,.009) 18%,rgba(214,212,255,.03) 34%,rgba(214,212,255,.05) 50%,rgba(214,212,255,.03) 66%,rgba(214,212,255,.009) 82%,rgba(214,212,255,0));
+    transform:translateX(-140%) skewX(-18deg);
+    animation:case-sheen 5.5s ease-in-out infinite;
+    animation-delay:var(--sheen-delay,0s);
+  }
+  .case.malina{--sheen-delay:.5s}
+  .case.bleach{--sheen-delay:1s}
+  .case.inclusivejob{--sheen-delay:1.5s}
+}
+@keyframes case-sheen{0%{transform:translateX(-140%) skewX(-18deg)}62%,100%{transform:translateX(425%) skewX(-18deg)}}
+/* Tall phone cards: a wider band with less slant. */
+@keyframes case-sheen-tall{0%{transform:translateX(-185%) skewX(-10deg)}58%,100%{transform:translateX(265%) skewX(-10deg)}}
+@media(max-width:1000px){.case::after{width:55%;animation-name:case-sheen-tall}}
+
+/* The same soft light band: FAQ items, the active gallery card, the request form, the assistant window. */
+@media (prefers-reduced-motion:no-preference){
+  .portfolio-faq details{position:relative;overflow:hidden}
+  .portfolio-faq summary:focus-visible{outline-offset:-3px}
+  .ai-reel .reel-card[data-position="1"]{overflow:hidden}
+  /* In the form and the assistant the band stays behind the fields and the text. */
+  .request-card{position:relative;isolation:isolate;overflow:hidden}
+  .almaz-ai{isolation:isolate}
+  :is(.request-card,.almaz-ai)::after{z-index:-1}
+  :is(.portfolio-faq details,.ai-reel .reel-card[data-position="1"],.request-card,.almaz-ai)::after{
+    content:"";position:absolute;inset:0 auto 0 0;width:55%;pointer-events:none;
+    background:linear-gradient(90deg,rgba(214,212,255,0),rgba(214,212,255,.009) 18%,rgba(214,212,255,.03) 34%,rgba(214,212,255,.05) 50%,rgba(214,212,255,.03) 66%,rgba(214,212,255,.009) 82%,rgba(214,212,255,0));
+    transform:translateX(-185%) skewX(-10deg);
+    animation:case-sheen-tall 5.5s ease-in-out infinite;
+    animation-delay:var(--sheen-delay,0s);
+  }
+  .portfolio-faq details::after{width:26%;transform:translateX(-140%) skewX(-18deg);animation-name:case-sheen}
+  .portfolio-faq details:nth-child(2){--sheen-delay:.25s}
+  .portfolio-faq details:nth-child(3){--sheen-delay:.5s}
+  .portfolio-faq details:nth-child(4){--sheen-delay:.75s}
+  .portfolio-faq details:nth-child(5){--sheen-delay:1s}
+  /* Pictures are brighter than the panels, so the band needs a little more light there. */
+  .ai-reel .reel-card[data-position="1"]::after{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.02) 18%,rgba(255,255,255,.07) 34%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.07) 66%,rgba(255,255,255,.02) 82%,rgba(255,255,255,0))}
+}
+
+/* Buttons on the first screen. The band uses ::before, because ::after draws the arrow. */
+@media (prefers-reduced-motion:no-preference){
+  .hero .actions .button{position:relative;isolation:isolate;overflow:hidden}
+  .hero .actions .button::before{
+    content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:55%;pointer-events:none;
+    background:linear-gradient(90deg,rgba(214,212,255,0),rgba(214,212,255,.03) 18%,rgba(214,212,255,.1) 34%,rgba(214,212,255,.16) 50%,rgba(214,212,255,.1) 66%,rgba(214,212,255,.03) 82%,rgba(214,212,255,0));
+    transform:translateX(-150%) skewX(-18deg);
+    animation:skill-sheen 5.5s ease-in-out .35s infinite;
+  }
+  .hero .actions .button.primary::before{
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.08) 18%,rgba(255,255,255,.26) 34%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.26) 66%,rgba(255,255,255,.08) 82%,rgba(255,255,255,0));
+    animation-delay:0s;
+  }
+}

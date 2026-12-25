@@ -162,3 +162,6 @@ body:has(.almaz-ai) .course-partners::before{inset-inline:0}
 .almaz-ai .ai-tools .fresh-chat{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:1px solid #536787;border-radius:12px;background:#192238;color:#dbe9ff}
 .almaz-ai .ai-tools .fresh-chat:hover{background:#253553;border-color:#96c4ff}
 .almaz-ai .ai-tools .fresh-chat[hidden]{display:none}
+.almaz-ai-ask{min-height:28px}
+/* Phones: keep the menu on one row. The label stays available to screen readers. */
+@media(max-width:620px){.top .almaz-ai-entry span{display:none}.top .almaz-ai-entry{padding:6px}.top .bar nav{flex-wrap:nowrap}}

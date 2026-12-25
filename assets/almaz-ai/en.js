@@ -1,5 +1,7 @@
 window.AlmazText=window.AlmazText||{};
 window.AlmazText.en={
+  "thanksReply": "You’re welcome! If you have more questions, ask here or message Almaz directly.",
+  "studyReply": "Almaz learned to build websites with AI on the CHEKSIZ AI course. This portfolio is his final project. His tools and skills are listed in #skills.",
   "hi": "Hi!",
   "intro": "I’m Almaz’s assistant. I can show you his projects, explain how he can help, and help you draft a message for Telegram or WhatsApp.",
   "about": "Meet Almaz",
@@ -21,7 +23,7 @@ window.AlmazText.en={
   "send": "Send",
   "stop": "Stop",
   "placeholder": "Ask about Almaz…",
-  "demo": "Demo · directory",
+  "demo": "Assistant",
   "api": "Almaz’s AI assistant",
   "offline": "Server offline · demo",
   "local": "Local directory without AI. Messages stay in this tab.",
